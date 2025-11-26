@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+aqi:
+  api:
+    base-url: https://api.waqi.info/feed
+    key: ${AQI_API_KEY:}
+
+cache:
+  aqi:
+    ttl-seconds: 300
+    max-size: 500

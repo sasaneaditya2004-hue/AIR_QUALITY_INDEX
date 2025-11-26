@@ -1,0 +1,14 @@
+{
+  "city": "Pune",
+  "aqi": 96,
+  "dominentPollutant": "pm25",
+  "pm25": 72,
+  "pm10": 88,
+  "no2": 33,
+  "o3": 19,
+  "co": 0.8,
+  "temperature": 32,
+  "humidity": 56,
+  "category": "Moderate",
+  "rawVendorResponse": { ... }
+}

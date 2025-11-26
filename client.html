@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AQI Search App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      text-align: center;
+      padding: 30px;
+      color: white;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      min-width: 300px;
+    }
+    .good { color: green; }
+    .moderate { color: orange; }
+    .bad { color: red; }
+  </style>
+</head>
+<body>
+
+  <h1>🌍 Air Quality Index (AQI) Search</h1>
+
+  <input type="text" id="cityInput" placeholder="Enter city name" />
+  <button onclick="getAQI()">Search</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function getAQI() {
+      const city = document.getElementById("cityInput").value;
+
+      if (!city) {
+        alert("Please enter a city name");
+        return;
+      }
+
+      const res = await fetch(`http://localhost:5000/api/aqi?city=${city}`);
+      const data = await res.json();
+
+      if (data.error) {
+        document.getElementById("result").innerHTML = `<p>${data.error}</p>`;
+        return;
+      }
+
+      const aqi = data.data.aqi;
+      let quality = "good";
+      let label = "Good";
+
+      if (aqi > 50 && aqi <= 100) { quality = "moderate"; label = "Moderate"; }
+      if (aqi > 100) { quality = "bad"; label = "Poor"; }
+
+      document.getElementById("result").innerHTML = `
+      <div class="card">
+        <h2>${data.data.city}</h2>
+        <h3 class="${quality}">AQI: ${aqi} (${label})</h3>
+        <p><b>Dominant Pollutant:</b> ${data.data.dominantPollutant}</p>
+        <p><b>Temperature:</b> ${data.data.temperature}°C</p>
+        <p><b>Humidity:</b> ${data.data.humidity}%</p>
+        <p><b>Wind Speed:</b> ${data.data.windSpeed}</p>
+        <p><b>PM2.5:</b> ${data.data.pm25}</p>
+        <p><b>PM10:</b> ${data.data.pm10}</p>
+        <p><b>SO2:</b> ${data.data.so2}</p>
+        <p><b>NO2:</b> ${data.data.no2}</p>
+        <p><b>Time:</b> ${data.data.time}</p>
+        <small>Source: ${data.source}</small>
+      </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
